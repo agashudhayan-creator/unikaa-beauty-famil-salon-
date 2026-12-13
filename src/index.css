@@ -1,0 +1,233 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Jost", system-ui, -apple-system, sans-serif;
+  --color-obsidian: #07060a;
+  --color-obsidian-soft: #110f16;
+  --color-obsidian-card: #15121c;
+  --color-gold: #d4af61;
+  --color-gold-light: #edd294;
+  --color-gold-deep: #9e7c36;
+  --color-rose-luxe: #d88c9a;
+  --color-rose-deep: #a45b6b;
+  --color-ivory: #f5efe6;
+  --color-muted: #a69ea8;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: #07060a;
+    color: #f5efe6;
+    scroll-behavior: smooth;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+/* Luxury shimmer button sweep */
+@keyframes shimmerSweep {
+  0% {
+    transform: translateX(-130%) skewX(-20deg);
+  }
+  100% {
+    transform: translateX(230%) skewX(-20deg);
+  }
+}
+
+.btn-shimmer {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-shimmer::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 45%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 245, 220, 0.36),
+    transparent
+  );
+  transform: translateX(-130%) skewX(-20deg);
+  transition: transform 0.6s ease;
+  pointer-events: none;
+}
+
+.btn-shimmer:hover::after {
+  animation: shimmerSweep 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Marquee track */
+@keyframes marqueeScroll {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marqueeScroll 32s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+/* Rotating circular badge & light rays */
+@keyframes slowSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes slowSpinReverse {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+.animate-spin-slow {
+  animation: slowSpin 24s linear infinite;
+}
+
+.animate-rays {
+  animation: slowSpin 75s linear infinite;
+}
+
+.animate-rays-reverse {
+  animation: slowSpinReverse 95s linear infinite;
+}
+
+/* Subtle aurora drift */
+@keyframes auroraDrift {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.36;
+  }
+  50% {
+    transform: translate3d(3%, -2%, 0) scale(1.06);
+    opacity: 0.52;
+  }
+}
+
+.animate-aurora {
+  animation: auroraDrift 16s ease-in-out infinite;
+}
+
+/* Film grain overlay via subtle SVG noise data URI */
+.film-grain {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.35'/%3E%3C/svg%3E");
+  opacity: 0.045;
+  mix-blend-mode: overlay;
+}
+
+/* Perspective gold grid floor */
+.perspective-gold-grid {
+  background-image:
+    linear-gradient(to right, rgba(212, 175, 97, 0.14) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(212, 175, 97, 0.14) 1px, transparent 1px);
+  background-size: 64px 64px;
+  transform: perspective(650px) rotateX(68deg);
+  transform-origin: center top;
+  mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.75) 0%, transparent 92%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee,
+  .animate-spin-slow,
+  .animate-rays,
+  .animate-rays-reverse,
+  .animate-aurora,
+  .animate-logo-3d,
+  .animate-logo-3d-gentle,
+  .animate-logo-sheen {
+    animation: none !important;
+  }
+}
+
+/* 3D Moving Unikaa Logo Medallion */
+@keyframes unikaaMedallionSpin3D {
+  0% {
+    transform: translateY(0px) rotateX(9deg) rotateY(0deg);
+  }
+  25% {
+    transform: translateY(-7px) rotateX(4deg) rotateY(90deg);
+  }
+  50% {
+    transform: translateY(-2px) rotateX(-7deg) rotateY(180deg);
+  }
+  75% {
+    transform: translateY(-8px) rotateX(5deg) rotateY(270deg);
+  }
+  100% {
+    transform: translateY(0px) rotateX(9deg) rotateY(360deg);
+  }
+}
+
+@keyframes unikaaBadgeSway3D {
+  0%, 100% {
+    transform: rotateX(7deg) rotateY(-16deg) translateY(0px);
+  }
+  50% {
+    transform: rotateX(-5deg) rotateY(16deg) translateY(-2px);
+  }
+}
+
+@keyframes unikaaLogoSheen {
+  0%, 100% {
+    transform: translateX(-140%) skewX(-22deg);
+    opacity: 0;
+  }
+  35% {
+    opacity: 0.45;
+  }
+  60% {
+    transform: translateX(180%) skewX(-22deg);
+    opacity: 0;
+  }
+}
+
+.animate-logo-3d {
+  transform-style: preserve-3d;
+  animation: unikaaMedallionSpin3D 11s linear infinite;
+}
+
+.animate-logo-3d-gentle {
+  transform-style: preserve-3d;
+  animation: unikaaBadgeSway3D 4.8s ease-in-out infinite;
+}
+
+.animate-logo-sheen {
+  animation: unikaaLogoSheen 4.5s ease-in-out infinite;
+}
+
+/* Custom sleek scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #07060a;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(212, 175, 97, 0.28);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(212, 175, 97, 0.5);
+}
